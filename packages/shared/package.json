@@ -21,6 +21,10 @@
     "./questions": {
       "types": "./dist/questions.d.ts",
       "default": "./dist/questions.js"
+    },
+    "./service": {
+      "types": "./dist/service.d.ts",
+      "default": "./dist/service.js"
     }
   },
   "scripts": {

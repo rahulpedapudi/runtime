@@ -3,7 +3,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { istDateString, nextStreak } from "@runtime/shared/domain";
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+// Same-origin by default (Next route handlers, e.g. the Vercel deployment).
+// Set NEXT_PUBLIC_API_URL=http://localhost:4000 to use the Express API locally.
+const API = process.env.NEXT_PUBLIC_API_URL ?? "";
 const MODE_LABEL: Record<string,string> = { command:"Guess the command", output:"Predict the output", bug:"Spot the bug", tool:"Guess the tool", speed:"Speed check" };
 type Q = { id:string; mode:string; topic:string; difficulty:number; prompt:string; codeBlock?:string; options:string[] };
 type Feedback = { correct:boolean; correctIndex:number; chosenIndex:number; explanation:string; points:number };
@@ -33,7 +35,7 @@ export default function Play() {
       const d=await r.json(); setQs(d.questions); setDate(d.date);
       const f=readFirst(d.date); setFirst(f); setPractice(Boolean(f));
       startRef.current=Date.now(); qStartRef.current=Date.now();
-    }catch{ setError("Runtime API is not reachable. Start it with npm run dev:api, then refresh."); }
+    }catch{ setError("Runtime API is not reachable. Refresh to retry."); }
     setLoading(false);
   })(); },[]);
   useEffect(()=>{ const t=setInterval(()=>setElapsed(Date.now()-startRef.current),250); return ()=>clearInterval(t); },[]);
@@ -77,7 +79,7 @@ export default function Play() {
           setFirst(firstResult);
         }catch{}
       }
-    }catch{ setError("Could not submit. Check the API is running, then refresh to retry."); }
+    }catch{ setError("Could not submit. Refresh to retry."); }
     setSubmitting(false);
   }
 
