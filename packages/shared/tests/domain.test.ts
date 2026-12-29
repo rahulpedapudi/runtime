@@ -48,7 +48,7 @@ describe("streak", () => {
   });
 });
 
-describe("option shuffle (Day 1.5)", () => {
+describe("option shuffle", () => {
   it("is deterministic per date+question and preserves correct option text", () => {
     for (const q of QUESTIONS) {
       const a = shuffleOptions(q, "2026-12-29");

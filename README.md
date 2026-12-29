@@ -8,7 +8,7 @@ Prototype goal: finish Daily 5 → share/challenge → return tomorrow.
 
 Repo: https://github.com/rahulpedapudi/runtime
 
-## Status: Day 1.5 prototype
+## Status: playable prototype
 Playable Daily 5 end to end. No accounts, payments, leagues, or live duels yet —
 those only earn their place after the daily loop proves retention.
 
@@ -58,8 +58,8 @@ a local prototype only. **Before seeding real players or deploying publicly,
 move the bank out of the public repo** (private DB/seed, private repo, or
 server-generated variants) — otherwise anyone can read tomorrow's answers.
 
-## Known limits (Day 1.5)
-- 7 daily sets; sets repeat weekly until Day 2 expands to 14.
+## Known limits
+- 7 daily sets; sets repeat weekly until the bank expands to 14.
 - Streak/history live in browser localStorage; no accounts or server persistence.
 - No share card, friend challenge, analytics, or Postgres yet (structure stubbed
   in `apps/api/src/db/README.md`).
@@ -67,8 +67,8 @@ server-generated variants) — otherwise anyone can read tomorrow's answers.
   no rank/money at stake yet.
 
 ## Next
-- Day 2: 14 sets, result share card + OG image, analytics events.
-- Day 3: async friend challenge (HMAC-signed links), deploy web + API.
-- Day 4: polish, mobile QA, seed 30–50 players, measure day-2 return.
+- Next: 14 sets, result share card + OG image, analytics events.
+- Then: async friend challenge (HMAC-signed links), deploy web + API.
+- Later: polish, mobile QA, seed 30–50 players, measure next-day return.
 - V1 (if retention passes): accounts (Better Auth), Postgres/Drizzle, rating,
   weekly leagues, live friend duels over Socket.io.
