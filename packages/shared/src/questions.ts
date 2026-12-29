@@ -72,7 +72,7 @@ export const QUESTIONS: Question[] = [
     "mode": "speed",
     "topic": "http",
     "difficulty": 1,
-    "prompt": "Speed round: HTTP 404 means?",
+    "prompt": "Speed check: HTTP 404 means?",
     "options": [
       "Server exploded",
       "Not found",
@@ -154,7 +154,7 @@ export const QUESTIONS: Question[] = [
     "mode": "speed",
     "topic": "http",
     "difficulty": 1,
-    "prompt": "Speed round: HTTP 201 means?",
+    "prompt": "Speed check: HTTP 201 means?",
     "options": [
       "OK, cached",
       "Created",
@@ -236,7 +236,7 @@ export const QUESTIONS: Question[] = [
     "mode": "speed",
     "topic": "regex",
     "difficulty": 2,
-    "prompt": "Speed round: in regex, ^ at the start means?",
+    "prompt": "Speed check: in regex, ^ at the start means?",
     "options": [
       "NOT",
       "Start of string",
@@ -318,7 +318,7 @@ export const QUESTIONS: Question[] = [
     "mode": "speed",
     "topic": "http",
     "difficulty": 1,
-    "prompt": "Speed round: HTTP 500 means?",
+    "prompt": "Speed check: HTTP 500 means?",
     "options": [
       "Not found",
       "Redirect",
@@ -400,7 +400,7 @@ export const QUESTIONS: Question[] = [
     "mode": "speed",
     "topic": "sql",
     "difficulty": 1,
-    "prompt": "Speed round: SQL COUNT(*) returns?",
+    "prompt": "Speed check: SQL COUNT(*) returns?",
     "options": [
       "First row",
       "Number of rows",
@@ -482,7 +482,7 @@ export const QUESTIONS: Question[] = [
     "mode": "speed",
     "topic": "terminal",
     "difficulty": 1,
-    "prompt": "Speed round: pwd shows?",
+    "prompt": "Speed check: pwd shows?",
     "options": [
       "Password",
       "Current folder path",
@@ -564,7 +564,7 @@ export const QUESTIONS: Question[] = [
     "mode": "speed",
     "topic": "http",
     "difficulty": 2,
-    "prompt": "Speed round: HTTP 301 means?",
+    "prompt": "Speed check: HTTP 301 means?",
     "options": [
       "Temporary redirect",
       "Permanent redirect",

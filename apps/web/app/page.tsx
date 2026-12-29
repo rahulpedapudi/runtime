@@ -1,10 +1,17 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-const MODES = ["Guess the command","Predict the output","Spot the bug","Guess the tool","Speed round"];
+import { istDateString } from "@runtime/shared/domain";
+const MODES = ["Guess the command","Predict the output","Spot the bug","Guess the tool","Speed check"];
+type FirstResult = { date:string; score:number; correctCount:number };
 export default function Home() {
   const [streak, setStreak] = useState(0);
-  useEffect(()=>{ try{ setStreak(Number(localStorage.getItem("runtime-streak") ?? 0)); }catch{} },[]);
+  const [first, setFirst] = useState<FirstResult|null>(null);
+  useEffect(()=>{ try{
+    setStreak(Number(localStorage.getItem("runtime-streak") ?? 0));
+    const raw = localStorage.getItem("runtime-first-result");
+    if (raw) { const parsed = JSON.parse(raw); if (parsed?.date === istDateString()) setFirst(parsed); }
+  }catch{} },[]);
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 py-8">
       <header className="flex items-center justify-between">
@@ -15,7 +22,14 @@ export default function Home() {
         <h1 className="text-5xl font-black leading-[1.02]">Prove you&apos;re not just vibecoding.</h1>
         <p className="mt-4 text-lg text-white/70">Five dev puzzles. Under two minutes. New set every midnight IST.</p>
       </section>
-      <Link href="/play" className="mt-10 flex min-h-16 items-center justify-center rounded-2xl bg-lime-300 text-xl font-black text-black active:scale-[0.99]">Play Daily 5 →</Link>
+      {first && (
+        <section className="mt-8 rounded-2xl border border-lime-300/30 bg-lime-300/10 px-4 py-4">
+          <p className="mono text-xs uppercase tracking-widest text-lime-300">Completed today</p>
+          <p className="mt-1 text-2xl font-black">{first.score}<span className="text-base text-white/50">/1000 · {first.correctCount}/5 correct</span></p>
+          <p className="mt-1 text-sm text-white/60">First run counts. Replays are practice and won&apos;t overwrite it.</p>
+        </section>
+      )}
+      <Link href="/play" className="mt-10 flex min-h-16 items-center justify-center rounded-2xl bg-lime-300 text-xl font-black text-black active:scale-[0.99]">{first ? "Practice Daily 5 →" : "Play Daily 5 →"}</Link>
       <section className="mt-10 space-y-2">
         {MODES.map((m,i)=>(
           <div key={m} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">

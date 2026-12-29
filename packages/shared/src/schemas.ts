@@ -24,3 +24,11 @@ export const SubmitRequestSchema = z.object({
   answers: z.array(AnswerSchema).length(5),
 });
 export type SubmitRequest = z.infer<typeof SubmitRequestSchema>;
+export const CheckRequestSchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  questionId: z.string().min(1),
+  chosenIndex: z.number().int().min(0).max(3),
+  timeMs: z.number().int().min(0).max(600000),
+  hintUsed: z.boolean().default(false),
+});
+export type CheckRequest = z.infer<typeof CheckRequestSchema>;
