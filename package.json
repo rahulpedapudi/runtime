@@ -1,0 +1,20 @@
+{
+  "name": "runtime-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w @runtime/shared",
+    "build": "npm run build:shared && npm run build -w @runtime/api && npm run build -w @runtime/web",
+    "typecheck": "npm run build:shared && npm run typecheck -w @runtime/api && npm run typecheck -w @runtime/web",
+    "test": "npm run test -w @runtime/shared",
+    "dev:api": "npm run build:shared && npm run dev -w @runtime/api",
+    "dev:web": "npm run dev -w @runtime/web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
